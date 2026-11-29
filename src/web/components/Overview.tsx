@@ -14,7 +14,7 @@ export function Overview({ summary, refreshing, refresh, now }: {
     ['采集受阻', String(totals.staleProviderCount), 'UNVERIFIED', 'stale'],
   ];
   return <>
-    <div className="section-heading overview-heading"><div><span className="eyebrow">SYSTEM OVERVIEW / 态势总览</span><h1>服务状态观测台<span className="heading-period">.</span></h1></div>
+    <div className="section-heading overview-heading"><div><span className="eyebrow">XURI OBSERVATORY / 态势总览</span><h1>旭日 · 服务观测台<span className="heading-period">.</span></h1><p className="hero-tagline">盯住每一次服务心跳 · 20 家上游平台实时健康</p></div>
       <div className="snapshot-meta"><span className={`freshness-tag freshness-${freshness}`}><i />{freshness === 'fresh' ? '快照已同步' : freshness === 'delayed' ? '快照延迟' : '快照已过期'}</span>
         <time dateTime={summary.generatedAt}>{timeLabel(summary.generatedAt)}</time>
         <span>数据年龄 {ageLabel(summary.generatedAt, now)} · 每 {summary.intervalMinutes} 分钟采集</span>

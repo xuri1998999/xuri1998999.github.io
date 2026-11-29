@@ -159,11 +159,11 @@ export function App() {
           detail={detail?.snapshotId === summary.snapshotId && detail.provider.id === state.provider ? detail : null}
           detailError={detailError} retryDetail={() => setDetailAttempt((value) => value + 1)} change={change} snapshotExpired={snapshotExpired} now={now} refresh={refresh} />
           : <HistoryView summary={summary} state={state} change={change} refresh={refresh} />}
-      </> : <div className="initial-state"><span className="eyebrow">STATUSGRID / PUBLIC SIGNALS</span><h1>服务状态观测台<span className="heading-period">.</span></h1>
+      </> : <div className="initial-state"><span className="eyebrow">XURI OBSERVATORY / PUBLIC SIGNALS</span><h1>旭日 · 服务观测台<span className="heading-period">.</span></h1>
         {refreshing ? <StateNotice title="正在读取已发布快照…" /> : <StateNotice title="尚无可用快照" tone="warning" retry={() => void refresh()}>请先运行采集与公开数据导出，再重新检查。{refreshError}</StateNotice>}</div>}
       <DataAccess manifest={manifest} />
       <footer className="site-footer">
-        <span>StatusGrid <span className="muted">/ 独立公开状态聚合</span></span>
+        <span>旭日观测台 <span className="muted">/ 独立公开状态聚合</span></span>
         <span className="footer-note">
           <span>状态来自厂商公开源，受覆盖范围与采集延迟限制。</span>
           <span>Powered by <a href="https://github.com/xuri1998999" target="_blank" rel="noopener noreferrer">xuri1998999</a></span>

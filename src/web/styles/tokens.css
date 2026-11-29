@@ -3,6 +3,7 @@
 :root {
   color-scheme: dark;
   --bg: #111519; --panel: #181e23; --panel-hover: #1d252b; --subtle: #141a1f;
+  --brand: #d8bd8d; --brand-soft: #8a7857;
   --border: #303b43; --border-soft: #263139; --text: #e2e8ec; --muted: #99a8b3; --dim: #788996;
   --good: #83d8ae; --good-bg: #153127; --warning: #e6bd79; --warning-bg: #352d20;
   --bad: #f08b80; --bad-bg: #382624; --maintenance: #95b9e3; --maintenance-bg: #243040;
@@ -15,6 +16,7 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --bg: #eef0ec; --panel: #fafbf8; --panel-hover: #f1f4ee; --subtle: #e8ece6;
+  --brand: #8a6a35; --brand-soft: #a68e63;
   --border: #bbc6c0; --border-soft: #d4dcd5; --text: #1f302c; --muted: #53695f; --dim: #5d7066;
   --good: #21784f; --good-bg: #deeee2; --warning: #906113; --warning-bg: #f5ead5;
   --bad: #b13a2e; --bad-bg: #f7e4dd; --maintenance: #416797; --maintenance-bg: #e4ebf4;
@@ -41,7 +43,7 @@ button { background: none; border: 0; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
 .warning { color: var(--warning); }
-.heading-period { color: var(--good); }
+.heading-period { color: var(--brand); }
 .status-operational { --signal: var(--good); --signal-bg: var(--good-bg); }
 .status-maintenance { --signal: var(--maintenance); --signal-bg: var(--maintenance-bg); }
 .status-degraded { --signal: var(--warning); --signal-bg: var(--warning-bg); }
