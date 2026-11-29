@@ -53,6 +53,11 @@ jobs:
         with:
           path: ${{ steps.release.outputs.site }}
           include-hidden-files: true
+      # GitHub artifact metadata API is eventually consistent: deploy-pages can
+      # report "Found 0 artifacts" immediately after upload. Brief pause avoids it.
+      - name: Allow artifact metadata to propagate
+        if: steps.release.outputs.publish == 'true'
+        run: sleep 15
       - name: Explicit Pages deployment
         id: deployment
         if: steps.release.outputs.publish == 'true'
