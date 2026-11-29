@@ -10,6 +10,7 @@ export function Header({ view, navigate, theme, toggleTheme }: {
       <button aria-current={view === 'incidents' ? 'page' : undefined} onClick={() => navigate('incidents')}>Incident Vault <span className="tab-cn">事件档案</span></button>
     </nav>
     <div className="header-actions">
+      <a className="header-home" href="https://xuri-ai-workbench.pages.dev/" target="_blank" rel="noopener noreferrer">旭日官网 <span aria-hidden="true">↗</span></a>
       <a href="#data-access">开放数据 <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/xuri1998999/StatusGrid" target="_blank" rel="noopener noreferrer">源码 <span aria-hidden="true">↗</span></a>
       <button className="icon-button" onClick={toggleTheme} aria-label={`切换到${theme === 'dark' ? '浅' : '深'}色主题`}>{theme === 'dark' ? '☼' : '◐'}</button>

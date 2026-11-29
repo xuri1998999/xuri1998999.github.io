@@ -166,7 +166,7 @@ export function App() {
         <span>旭日观测台 <span className="muted">/ 独立公开状态聚合</span></span>
         <span className="footer-note">
           <span>状态来自厂商公开源，受覆盖范围与采集延迟限制。</span>
-          <span>Powered by <a href="https://github.com/xuri1998999" target="_blank" rel="noopener noreferrer">xuri1998999</a></span>
+          <span>Powered by <a href="https://github.com/xuri1998999" target="_blank" rel="noopener noreferrer">xuri1998999</a> · <a href="https://xuri-ai-workbench.pages.dev/" target="_blank" rel="noopener noreferrer">旭日官网</a></span>
         </span>
         <span className="mono">UTC / SCHEMA 1.0</span>
       </footer>
