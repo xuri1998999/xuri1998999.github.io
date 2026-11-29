@@ -1,6 +1,6 @@
 # 公共 API 与订阅
 
-线上根地址为 `https://grid.thetamind.ai`，所有路径都是静态只读文件，不需要认证。当前 API 版本 `1.0`；运行时定义见 `src/shared/contracts.ts`、`src/shared/public-schemas.ts`。客户端须检查 HTTP 状态、schema 和版本，不能把失败响应当作空事件。
+线上根地址为 `https://xuri1998999.github.io`，所有路径都是静态只读文件，不需要认证。当前 API 版本 `1.0`；运行时定义见 `src/shared/contracts.ts`、`src/shared/public-schemas.ts`。客户端须检查 HTTP 状态、schema 和版本，不能把失败响应当作空事件。
 
 | 路径 | 内容 |
 | --- | --- |

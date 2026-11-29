@@ -11,7 +11,7 @@ export function Header({ view, navigate, theme, toggleTheme }: {
     </nav>
     <div className="header-actions">
       <a href="#data-access">开放数据 <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/liu-kaining/StatusGrid" target="_blank" rel="noopener noreferrer">源码 <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/xuri1998999/StatusGrid" target="_blank" rel="noopener noreferrer">源码 <span aria-hidden="true">↗</span></a>
       <button className="icon-button" onClick={toggleTheme} aria-label={`切换到${theme === 'dark' ? '浅' : '深'}色主题`}>{theme === 'dark' ? '☼' : '◐'}</button>
     </div>
   </header>;

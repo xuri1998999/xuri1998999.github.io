@@ -8,7 +8,7 @@
     "crons": ["*/5 * * * *"]
   },
   "vars": {
-    "GITHUB_REPOSITORY": "liu-kaining/StatusGrid",
+    "GITHUB_REPOSITORY": "xuri1998999/StatusGrid",
     "GITHUB_REF": "main"
   },
   "observability": {

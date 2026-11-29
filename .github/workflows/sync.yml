@@ -1,6 +1,9 @@
 name: Collect and maintain status
-run-name: "Collect status · ${{ inputs.mode }} · ${{ inputs.scheduled-at && format('Cloudflare {0}', inputs.scheduled-at) || 'manual' }}"
+run-name: "Collect status · ${{ github.event_name == 'schedule' && 'scheduled' || inputs.mode }} · ${{ inputs.scheduled-at && format('Cloudflare {0}', inputs.scheduled-at) || 'manual' }}"
 on:
+  schedule:
+    # GitHub cron can delay; every 10 min gives reliable cadence (UTC)
+    - cron: '*/10 * * * *'
   workflow_dispatch:
     inputs:
       mode:

@@ -1,6 +1,6 @@
 # Cloudflare 定时采集与 GitHub Pages 部署
 
-本站部署在 `https://grid.thetamind.ai/`，源码默认分支为 `main`。本文说明部署顺序、自动更新和故障恢复；本地运行及数据布局见 [运行手册](runbook.md)。
+本站部署在 `https://xuri1998999.github.io/`，源码默认分支为 `main`。本文说明部署顺序、自动更新和故障恢复；本地运行及数据布局见 [运行手册](runbook.md)。
 
 ## 仓库初始化与权限
 
@@ -18,7 +18,7 @@
 3. 手动运行 **Collect and maintain status**（`sync.yml`），`mode=sync`。它固定按 5 分钟周期记录统计元数据，读取最新分支，在隔离 staging 完成真实采集、归并、状态和公共校验，然后先更新 data、再更新 gh-pages，最后上传完整 Pages Artifact 并显式部署。没有 durable shell 的 sync／retry 会拒绝，先补 frontend。
 4. 查看发布 job 的部署 URL、验证步骤和 summary，再检查 `/api/v1/manifest.json` 的 `dataMode=live`、快照 ID、生成时间及 UI。看到空态页面表示前端已部署，真实采集完成后才有服务状态。
 
-工作流的发布入口和校验地址固定为 `https://grid.thetamind.ai/`，不直接使用 deploy-pages 可能返回的 HTTP 地址。发布校验为每次尝试附加唯一查询参数，并发送禁止复用缓存的请求头；仍要求 manifest 和 summary 严格匹配本轮发布收据。边缘传播最多等待 120 秒，超时会中止请求并失败，日志保留预期／实际快照 ID、URL 和缓存响应信息。该校验不清理 CDN，也不改变访客的缓存规则；不能把其他轮次的快照当作本轮成功。
+工作流的发布入口和校验地址固定为 `https://xuri1998999.github.io/`，不直接使用 deploy-pages 可能返回的 HTTP 地址。发布校验为每次尝试附加唯一查询参数，并发送禁止复用缓存的请求头；仍要求 manifest 和 summary 严格匹配本轮发布收据。边缘传播最多等待 120 秒，超时会中止请求并失败，日志保留预期／实际快照 ID、URL 和缓存响应信息。该校验不清理 CDN，也不改变访客的缓存规则；不能把其他轮次的快照当作本轮成功。
 
 若 `configure-pages` 提示 `Get Pages site failed / Not Found`，检查 Pages 的 Source、管理员权限和组织策略。修正设置不会自动重跑失败任务，需手动再运行 Frontend release。只有测试或文档变化时，push 发布会因前端指纹未变而跳过；手动运行可用于初始化或恢复。
 
@@ -35,7 +35,7 @@ Worker 只负责发送触发请求，不采集、不存储状态。源码推送�
 GitHub 头像 → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token：
 
 - 名称：`statusgrid-cloudflare-scheduler`。
-- Resource owner：`liu-kaining`。
+- Resource owner：`xuri1998999`。
 - Repository access：**Only select repositories**，只选 **StatusGrid**。
 - Repository permissions：**Actions: Read and write**。Metadata 的只读权限由 GitHub 自动附带，无需添加 Contents 写入或 Workflows 权限。
 - 设置有效期，并在到期前轮换 Cloudflare 中的 Secret；过期后自动触发会失败。
@@ -51,12 +51,12 @@ GitHub 头像 → Settings → Developer settings → Personal access tokens →
    | 类型 | 名称 | 值 |
    | --- | --- | --- |
    | Secret | `GITHUB_TOKEN` | 上一步生成的 GitHub 令牌 |
-   | Text | `GITHUB_REPOSITORY` | `liu-kaining/StatusGrid` |
+   | Text | `GITHUB_REPOSITORY` | `xuri1998999/StatusGrid` |
    | Text | `GITHUB_REF` | `main` |
 
 4. 在 **Settings → Observability** 启用 Workers Logs，方便检查触发成功和错误。
 5. 在 **Settings → Triggers → Cron Triggers** 添加一条 `*/5 * * * *`。部分界面将该区域称为 **Trigger Events**。每小时 UTC 第 00、05、10……55 分钟触发，北京时间分钟数相同。
-6. 这个 Worker 仅处理定时事件，不需要自定义域名；可在 **Domains & Routes** 关闭 `workers.dev` 和预览地址。网站 `grid.thetamind.ai` 继续使用现有 Pages，无需改 DNS。
+6. 这个 Worker 仅处理定时事件，不需要自定义域名；可在 **Domains & Routes** 关闭 `workers.dev` 和预览地址。网站 `xuri1998999.github.io` 继续使用现有 Pages，无需改 DNS。
 
 首次创建／修改 Cron 最多可能需要约 15 分钟传播，传播期间可能错过计划时刻。新建 Worker 的 Past Cron Events 列表也可能延后显示，优先结合 Workers Logs 和 GitHub Actions 判断。后台入口及传播说明见 [Cloudflare Cron 文档](https://developers.cloudflare.com/workers/configuration/cron-triggers/)；Secret 配置见 [Cloudflare Secrets 文档](https://developers.cloudflare.com/workers/configuration/secrets/)。
 
@@ -125,6 +125,6 @@ retry 重新读取最新 data 和已校验 gh-pages 壳，不调用上游、不�
 
 ## CNAME、DNS 与 TLS
 
-仓库当前强校验 `public/CNAME` 为 `grid.thetamind.ai`，构建后带入站点，作为 StatusGrid 发布目录的域名一致性产物。**使用 GitHub Actions 发布时，Pages 自身忽略该 CNAME 文件；它不会配置或更改 Pages 的自定义域名与路由。** 管理员必须在 Pages 设置中配置同一自定义域名，并按 GitHub 的域名验证提示完成所有权验证，再在 DNS 管理商为 `grid` 配置指向 `<owner>.github.io` 的 CNAME，目标不要写仓库路径。这个项目按域名根路径构建；未配置自定义域名时，项目站点的 `/repository/` 子路径不能直接当作正式配置。官方说明见 [发布源配置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 与 [自定义域名排障](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages)。
+仓库当前强校验 `public/CNAME` 为 `xuri1998999.github.io`，构建后带入站点，作为 StatusGrid 发布目录的域名一致性产物。**使用 GitHub Actions 发布时，Pages 自身忽略该 CNAME 文件；它不会配置或更改 Pages 的自定义域名与路由。** 管理员必须在 Pages 设置中配置同一自定义域名，并按 GitHub 的域名验证提示完成所有权验证，再在 DNS 管理商为 `grid` 配置指向 `<owner>.github.io` 的 CNAME，目标不要写仓库路径。这个项目按域名根路径构建；未配置自定义域名时，项目站点的 `/repository/` 子路径不能直接当作正式配置。官方说明见 [发布源配置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) 与 [自定义域名排障](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages)。
 
 等待 DNS 检查与证书签发完成，启用 Enforce HTTPS，核对浏览器证书、HTTPS 重定向和 CNAME 保留。不要提前假定证书已签发或为了演练改真实 DNS。更换域名涉及 CNAME、壳校验、Feed 链接生成及测试，需一并审查，不能只改 DNS。

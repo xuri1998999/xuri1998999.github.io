@@ -29,7 +29,7 @@ async function setup() {
   const shell = join(directory, 'shell');
   await mkdir(shell);
   await writeFile(join(shell, 'index.html'), '<main>StatusGrid</main>');
-  await writeFile(join(shell, 'CNAME'), 'grid.thetamind.ai\n');
+  await writeFile(join(shell, 'CNAME'), 'xuri1998999.github.io\n');
   const state = join(directory, 'state');
   const original = advance(emptyState(), run(time(0), 'operational', [source({
     state: 'resolved', resolvedAt: time(0), resolvedTimeBasis: 'source', durationMinutes: 0,

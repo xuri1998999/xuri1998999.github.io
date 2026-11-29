@@ -24,7 +24,7 @@ export interface PrepareOptions extends ReleaseOptions {
 async function checkShell(directory: string): Promise<string[]> {
   const files = await inventory(directory);
   if (!files.includes('index.html')) throw new Error('Missing frontend shell index.html');
-  if ((await readFile(join(directory, 'CNAME'), 'utf8')).trim() !== 'grid.thetamind.ai') {
+  if ((await readFile(join(directory, 'CNAME'), 'utf8')).trim() !== 'xuri1998999.github.io') {
     throw new Error('Unexpected public CNAME');
   }
   for (const path of files) {

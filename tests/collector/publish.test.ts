@@ -34,7 +34,7 @@ async function setup() {
   const shell = join(directory, 'shell');
   await mkdir(shell);
   await writeFile(join(shell, 'index.html'), '<main>Unable to load published status</main>');
-  await writeFile(join(shell, 'CNAME'), 'grid.thetamind.ai\n');
+  await writeFile(join(shell, 'CNAME'), 'xuri1998999.github.io\n');
   const state = join(directory, 'state');
   await stageState(advance(emptyState(), run(time(0), null)), state);
   return { directory, shell, state, site: join(directory, 'site') };
@@ -102,7 +102,7 @@ describe('validated release assembly', () => {
     expect(summary.dataMode).toBe('live');
     expect(summary.providers[0].collection.freshness).toBe('missing');
     expect(summary.providers[0].reportedStatus).toBeNull();
-    expect(await readFile(join(site, 'CNAME'), 'utf8')).toBe('grid.thetamind.ai\n');
+    expect(await readFile(join(site, 'CNAME'), 'utf8')).toBe('xuri1998999.github.io\n');
   });
   it('permits a strict empty shell before the first collection, with no fixture API', async () => {
     const { directory, shell, site } = await setup();
@@ -120,7 +120,7 @@ describe('validated release assembly', () => {
     const newShell = join(directory, 'new-shell');
     await mkdir(newShell);
     await writeFile(join(newShell, 'index.html'), '<main>new frontend</main>');
-    await writeFile(join(newShell, 'CNAME'), 'grid.thetamind.ai\n');
+    await writeFile(join(newShell, 'CNAME'), 'xuri1998999.github.io\n');
     const updated = join(directory, 'updated');
     await prepareRelease(newShell, state, updated, { ...options, previousReleaseDir: site });
     expect(await readFile(join(updated, oldPath), 'utf8')).toContain(time(0));
