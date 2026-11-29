@@ -43,3 +43,4 @@ jobs:
       mode: frontend
       source-sha: ${{ github.sha }}
       fingerprint: ${{ needs.inputs.outputs.fingerprint }}
+
